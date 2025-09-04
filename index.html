@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI in Didattica — Guida per Docenti in Formazione</title>
+  <meta name="description" content="Webapp introduttiva sugli elementi fondamentali dell'uso dell'AI in campo didattico: funzionamento, rischi, costi e applicazioni.">
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#ffffff;
+      --accent1:#ffb020; /* attention yellow */
+      --accent2:#06b6d4; /* teal */
+      --accent3:#7c3aed; /* vibrant purple */
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.05);
+      --rounded: 14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:var(--card);background:linear-gradient(180deg,#071029 0%, #0f1724 60%);-webkit-font-smoothing:antialiased}
+    .container{max-width:var(--maxw);margin:28px auto;padding:20px}
+
+    /* Header / Hero */
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:700;color:#07203a}
+    .title{font-size:18px;font-weight:700}
+    .subtitle{font-size:13px;color:var(--muted)}
+
+    /* Navigation rounded buttons */
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .nav-btn{background:linear-gradient(90deg, rgba(255,176,32,0.12), rgba(6,182,212,0.06));border:1px solid rgba(255,255,255,0.06);padding:10px 16px;border-radius:999px;color:var(--card);text-decoration:none;font-weight:600;transition:transform .14s ease, box-shadow .14s ease}
+    .nav-btn:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(7,16,40,0.6)}
+
+    /* Hero card */
+    .hero{margin-top:20px;background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));padding:22px;border-radius:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
+    .hero h1{margin:0;font-size:26px}
+    .hero p{color:var(--muted);margin-top:10px}
+    .quick{background:var(--glass);padding:12px;border-radius:12px}
+    .badge{display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent2),var(--accent3));color:#02111a;font-weight:700;font-size:12px}
+
+    /* Sections */
+    section{margin-top:22px;padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+    .section-grid{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    h2{margin:0 0 10px 0;font-size:20px;color:var(--accent1)}
+    p.lead{color:var(--muted);margin-top:6px}
+
+    /* Cards inside sections */
+    .card{background:#021025;border-radius:12px;padding:12px;border:1px solid rgba(255,255,255,0.03)}
+    ul{margin:8px 0 0 18px}
+
+    /* table for cost */
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:10px;border-bottom:1px dashed rgba(255,255,255,0.03);text-align:left}
+    th{color:var(--accent2);font-weight:700}
+
+    /* Examples list */
+    .examples{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .example{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .example h4{margin:0 0 6px 0}
+    .muted{color:var(--muted);font-size:14px}
+
+    /* Footer */
+    footer{margin-top:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero,.section-grid{grid-template-columns:1fr}
+      nav{justify-content:center}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">AI</div>
+        <div>
+          <div class="title">AI in Didattica — Guida rapida</div>
+          <div class="subtitle">Per docenti in formazione — panoramica pratica e consigli</div>
+        </div>
+      </div>
+      <nav aria-label="Menu principale">
+        <a class="nav-btn" href="#funzionamento">Funzionamento</a>
+        <a class="nav-btn" href="#rischi">Rischi</a>
+        <a class="nav-btn" href="#costi">Costi</a>
+        <a class="nav-btn" href="#primaria">Scuola primaria</a>
+        <a class="nav-btn" href="#secondaria">Scuola secondaria</a>
+        <a class="nav-btn" href="#medica">Ricerca medica</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">Introduzione all'uso dell'AI nella didattica</h1>
+          <p class="lead">Questa webapp offre una panoramica sintetica e accessibile sui concetti fondamentali, i rischi, i costi e le applicazioni dell'intelligenza artificiale in ambito scolastico e nella ricerca medica. Ideale per gruppi di docenti in formazione che vogliono partire con solide basi pratiche.</p>
+
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap">
+            <span class="badge">Pratico</span>
+            <span class="badge" style="background:linear-gradient(90deg,var(--accent1),var(--accent3));">Non tecnico</span>
+          </div>
+
+          <div style="margin-top:14px">
+            <div class="card">
+              <strong>Consigli d'uso</strong>
+              <ul>
+                <li>Usare l'AI come supporto, non come sostituto della riflessione didattica.</li>
+                <li>Verificare sempre le fonti e l'accuratezza dei contenuti generati.</li>
+                <li>Proteggere i dati sensibili degli studenti con misure adeguate.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <aside class="quick" aria-label="Riepilogo rapido">
+          <h3 style="margin:0 0 8px 0">Riepilogo rapido</h3>
+          <p class="muted">L'AI può potenziare l'apprendimento personalizzato, automatizzare compiti ripetitivi e supportare la valutazione formativa — ma introduce questioni etiche, legali e di costo che richiedono attenzione.</p>
+        </aside>
+      </section>
+
+      <!-- Funzionamento -->
+      <section id="funzionamento" aria-labelledby="funz-title">
+        <div class="section-grid">
+          <div>
+            <h2 id="funz-title">Funzionamento generale dell'AI</h2>
+            <p class="lead">Concetti chiave comprensibili per docenti non specialisti.</p>
+
+            <div class="card">
+              <h3 style="margin-top:0">Cosa è l'AI (in breve)</h3>
+              <p class="muted">Modelli che apprendono da dati per svolgere compiti: generare testo, riconoscere immagini, predire risultati. Nei contesti didattici si usano spesso modell i di linguaggio (per testi e dialoghi) e modelli di classificazione (per analisi, feedback).</p>
+              <h4>Elementi fondamentali</h4>
+              <ul>
+                <li>Modelli e dati: la qualità dei risultati dipende dai dati di addestramento.</li>
+                <li>Predizione vs Comprensione: l'AI non "capisce" come un essere umano, elabora correlazioni.</li>
+                <li>Interfacce: chat, strumenti di correzione, sistemi di raccomandazione.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h3>Come introdurla in classe</h3>
+              <ul>
+                <li>Esperimenti guidati: brevi attività in cui gli studenti verificano risposte generate dall'AI.</li>
+                <li>Laboratori di alfabetizzazione digitale: discutere bias, fonti e limiti dell'AI.</li>
+                <li>Integrazione a piccoli passi: strumenti che automatizzano compiti amministrativi prima di estendere all'insegnamento.</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4>Glossario rapido</h4>
+              <ul>
+                <li><strong>Modello:</strong> algoritmo addestrato su dati.</li>
+                <li><strong>Dataset:</strong> insieme di dati usati per apprendere.</li>
+                <li><strong>Bias:</strong> distorsioni nei dati che portano a risultati ingiusti.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h4>Attività suggerita (15-30 min)</h4>
+              <p class="muted">Far generare a un modello un breve testo su un argomento e poi chiedere agli studenti di identificarne errori, omissioni e possibili bias.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Rischi -->
+      <section id="rischi" aria-labelledby="rischi-title">
+        <h2 id="rischi-title">Rischi derivanti dall'utilizzo</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+          <div class="card">
+            <h3 style="margin-top:0">Principali rischi</h3>
+            <ul>
+              <li><strong>Bias e discriminazione:</strong> risultati iniqui per gruppi di studenti.</li>
+              <li><strong>Dipendenza tecnologica:</strong> riduzione del pensiero critico se usata male.</li>
+              <li><strong>Privacy e protezione dati:</strong> esposizione di informazioni personali.</li>
+              <li><strong>Accuracy:</strong> errori fattuali e informazioni fuorvianti.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Mitigazioni pratiche</h3>
+            <ul>
+              <li>Selezionare strumenti con politiche chiare sulla privacy e opzioni di controllo dei dati.</li>
+              <li>Formare docenti e studenti all'uso critico — valutare le risposte generate.</li>
+              <li>Anonimizzare dati prima di caricarli su servizi esterni.</li>
+              <li>Usare l'AI per supportare, non sostituire, le decisioni educative.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Costi -->
+      <section id="costi" aria-labelledby="costi-title">
+        <h2 id="costi-title">Costi</h2>
+        <p class="lead">Valutare i costi totali oltre al prezzo di acquisto: infrastruttura, formazione, gestione dati.</p>
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin-top:0">Voci di costo da considerare</h3>
+          <table>
+            <thead>
+              <tr><th>Voce</th><th>Descrizione</th><th>Esempio</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Licenze/abbonamenti</td><td>Accesso a modelli o piattaforme cloud</td><td>Abbonamento mensile per strumenti di correzione automatica</td></tr>
+              <tr><td>Infrastruttura</td><td>Server, banda, backup</td><td>Hosting per elaborazioni locali/ibride</td></tr>
+              <tr><td>Formazione</td><td>Ore di formazione per docenti</td><td>Workshop, corsi online</td></tr>
+              <tr><td>Compliance</td><td>Attività legali e GDPR</td><td>Consulenze, policy interne</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Scuola primaria -->
+      <section id="primaria" aria-labelledby="primaria-title">
+        <div class="section-grid">
+          <div>
+            <h2 id="primaria-title">Applicazioni alla scuola primaria</h2>
+            <p class="lead">Attività semplici e sicure per i più piccoli, con supervisione e focus su competenze di base.</p>
+
+            <div class="examples">
+              <div class="example">
+                <h4>Apprendimento personalizzato</h4>
+                <p class="muted">Esercizi tarati sul livello di ciascun alunno (es. pratica matematica adattiva).</p>
+              </div>
+              <div class="example">
+                <h4>Supporto alla lettura</h4>
+                <p class="muted">Strumenti che suggeriscono attività di lettura e comprensione con feedback immediato.</p>
+              </div>
+              <div class="example">
+                <h4>Laboratori creativi</h4>
+                <p class="muted">Generazione di storie collaborative per stimolare fantasia e scrittura.</p>
+              </div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h4>Linee guida rapide</h4>
+              <ul>
+                <li>Includere sempre un momento di verifica umana.</li>
+                <li>Limitare la raccolta di dati personali dei minori.</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4>Materiali didattici</h4>
+              <p class="muted">Schede semplificate per spiegare cos'è l'AI ai bambini (attività ludiche e disegni).</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Scuola secondaria -->
+      <section id="secondaria" aria-labelledby="secondaria-title">
+        <div class="section-grid">
+          <div>
+            <h2 id="secondaria-title">Applicazioni alla scuola secondaria</h2>
+            <p class="lead">Possibilità più avanzate: progetti interdisciplinari, coding guidato e alfabetizzazione critica.</p>
+
+            <div class="examples">
+              <div class="example">
+                <h4>Progetti di ricerca</h4>
+                <p class="muted">Analisi dati semplici, visualizzazioni e interpretazione critica dei risultati.</p>
+              </div>
+              <div class="example">
+                <h4>Supporto alla scrittura</h4>
+                <p class="muted">Strumenti che suggeriscono ristrutturazioni, ma con esercizi per sviluppare capacità di revisione.</p>
+              </div>
+              <div class="example">
+                <h4>Laboratori di etica digitale</h4>
+                <p class="muted">Discussioni su bias, privacy e impatto sociale dell'AI.</p>
+              </div>
+            </div>
+
+          </div>
+          <aside>
+            <div class="card">
+              <h4>Competenze da sviluppare</h4>
+              <ul>
+                <li>Valutazione critica delle fonti</li>
+                <li>Capacità di progettare esperimenti semplici</li>
+                <li>Conoscenze base di dati e rappresentazione</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Ricerca medica -->
+      <section id="medica" aria-labelledby="medica-title">
+        <h2 id="medica-title">Applicazioni nella ricerca medica</h2>
+        <p class="lead">Ambito ad alto impatto: l'AI può accelerare la scoperta, l'analisi di immagini e la predizione di esiti, ma richiede rigore metodologico e controlli etici.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 320px;gap:12px;margin-top:12px">
+          <div>
+            <div class="card">
+              <h3 style="margin-top:0">Esempi concreti</h3>
+              <ul>
+                <li>Analisi di immagini diagnostiche con supporto alla diagnosi.</li>
+                <li>Identificazione di pattern in grandi dataset clinici per ricerca epidemiologica.</li>
+                <li>Modelli per predire esiti terapeutici o identificare segnali di rischio.</li>
+              </ul>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h3>Precauzioni fondamentali</h3>
+              <ul>
+                <li>Validazione clinica rigorosa prima dell'uso operativo.</li>
+                <li>Trasparenza sui limiti del modello e uso responsabile dei dati paziente.</li>
+                <li>Comitati etici e rispetto normativo (GDPR, normative locali).</li>
+              </ul>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card">
+              <h4>Risorse per docenti/ricercatori</h4>
+              <p class="muted">Suggerire collaborazioni con clinici e personale tecnico per convalidare metodologie e dati. Usare dataset anonimi e pipeline che tracciano versioni e metriche.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Questa è una guida introduttiva rivolta a docenti in formazione — pensata per essere usata come base per laboratori e percorsi didattici. Personalizza i contenuti per il tuo contesto.</p>
+      <p style="margin-top:6px;font-size:12px;color:var(--muted)">© Guida AI Didattica</p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
